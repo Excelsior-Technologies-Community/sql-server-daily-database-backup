@@ -1,14 +1,27 @@
-CREATE PROCEDURE usp_DailyDatabaseBackup
+USE master
+GO
+
+CREATE OR ALTER PROCEDURE usp_DailyDatabaseBackup
 AS
 BEGIN
-    DECLARE @FileName NVARCHAR(200)
-    DECLARE @Path NVARCHAR(200) = 'C:\DBBackups\'
+    SET NOCOUNT ON;
 
-    SET @FileName = @Path + 'MyAppDb_' +
-        CONVERT(VARCHAR, GETDATE(), 112) + '.bak'
+    DECLARE 
+        @DbName SYSNAME = 'MyAppDb',
+        @BackupPath NVARCHAR(300),
+        @FileName NVARCHAR(300),
+        @Date NVARCHAR(20);
 
-    BACKUP DATABASE MyAppDb
+    SET @Date = CONVERT(VARCHAR, GETDATE(), 112); -- YYYYMMDD
+
+    SET @BackupPath = 'D:\SqlBackups\';
+    SET @FileName = @BackupPath + @DbName + '_' + @Date + '.bak';
+
+    BACKUP DATABASE @DbName
     TO DISK = @FileName
-    WITH INIT
+    WITH INIT,
+         FORMAT,
+         NAME = 'Daily Full Backup',
+         STATS = 10;
 END
 GO
