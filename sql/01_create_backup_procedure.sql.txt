@@ -1,0 +1,14 @@
+CREATE PROCEDURE usp_DailyDatabaseBackup
+AS
+BEGIN
+    DECLARE @FileName NVARCHAR(200)
+    DECLARE @Path NVARCHAR(200) = 'C:\DBBackups\'
+
+    SET @FileName = @Path + 'MyAppDb_' +
+        CONVERT(VARCHAR, GETDATE(), 112) + '.bak'
+
+    BACKUP DATABASE MyAppDb
+    TO DISK = @FileName
+    WITH INIT
+END
+GO

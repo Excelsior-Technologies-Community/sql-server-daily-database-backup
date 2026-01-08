@@ -1,0 +1,10 @@
+1. Open SQL Server Management Studio
+2. Go to SQL Server Agent
+3. Create New Job
+4. Add Step:
+   - Type: Transact-SQL Script
+   - Command: EXEC usp_DailyDatabaseBackup
+5. Create Schedule:
+   - Frequency: Daily
+   - Time: 02:00 AM
+6. Save Job
